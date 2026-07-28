@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mapping tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Python syntax
+        run: python3 -m py_compile src/*.py
+      - name: Shell syntax
+        run: bash -n install.sh uninstall.sh bin/dragonrise-gamepad-fix bin/dragonrise-gamepad-calibrate

@@ -1,0 +1,3 @@
+# Hide the grabbed physical DragonRise controller from udev-based game APIs.
+# The evdev/uinput service still reads the event node and exposes one fixed virtual pad.
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="0079", ATTRS{idProduct}=="0006", ENV{ID_INPUT_JOYSTICK}="0"

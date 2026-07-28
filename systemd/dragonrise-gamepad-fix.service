@@ -1,0 +1,13 @@
+[Unit]
+Description=DragonRise 0079:0006 gamepad mapping fix
+After=systemd-udevd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/dragonrise-gamepad-fix
+Restart=always
+RestartSec=1
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

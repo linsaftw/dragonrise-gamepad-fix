@@ -1,0 +1,60 @@
+{
+  "axis_bindings": {
+    "ABS_HAT0X": {
+      "invert": false,
+      "target": "ABS_HAT0X"
+    },
+    "ABS_HAT0Y": {
+      "invert": false,
+      "target": "ABS_HAT0Y"
+    },
+    "ABS_RX": {
+      "invert": false,
+      "target": "ABS_RX"
+    },
+    "ABS_RY": {
+      "invert": false,
+      "target": "ABS_RY"
+    },
+    "ABS_X": {
+      "invert": false,
+      "target": "ABS_X"
+    },
+    "ABS_Y": {
+      "invert": false,
+      "target": "ABS_Y"
+    }
+  },
+  "button_bindings": {
+    "BTN_BASE": "ABS_Z",
+    "BTN_BASE2": "ABS_RZ",
+    "BTN_BASE3": "BTN_SELECT",
+    "BTN_BASE4": "BTN_START",
+    "BTN_BASE5": "BTN_THUMBL",
+    "BTN_BASE6": "BTN_THUMBR",
+    "BTN_EAST": "BTN_EAST",
+    "BTN_MODE": "BTN_MODE",
+    "BTN_NORTH": "BTN_NORTH",
+    "BTN_PINKIE": "BTN_TR",
+    "BTN_SELECT": "BTN_SELECT",
+    "BTN_SOUTH": "BTN_SOUTH",
+    "BTN_START": "BTN_START",
+    "BTN_THUMB": "BTN_EAST",
+    "BTN_THUMB2": "BTN_WEST",
+    "BTN_THUMBL": "BTN_THUMBL",
+    "BTN_THUMBR": "BTN_THUMBR",
+    "BTN_TL": "BTN_TL",
+    "BTN_TL2": "ABS_Z",
+    "BTN_TOP": "BTN_NORTH",
+    "BTN_TOP2": "BTN_TL",
+    "BTN_TR": "BTN_TR",
+    "BTN_TR2": "ABS_RZ",
+    "BTN_TRIGGER": "BTN_SOUTH",
+    "BTN_WEST": "BTN_WEST"
+  },
+  "device": {
+    "product": 6,
+    "vendor": 121
+  },
+  "profile_version": 1
+}
