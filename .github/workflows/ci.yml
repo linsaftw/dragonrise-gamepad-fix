@@ -17,4 +17,6 @@ jobs:
       - name: Python syntax
         run: python3 -m py_compile src/*.py
       - name: Shell syntax
-        run: bash -n install.sh uninstall.sh bin/dragonrise-gamepad-fix bin/dragonrise-gamepad-calibrate
+        run: bash -n install.sh uninstall.sh diagnose.sh bin/dragonrise-gamepad-fix bin/dragonrise-gamepad-calibrate
+      - name: Profile JSON
+        run: python3 -m json.tool config/profile.json >/dev/null

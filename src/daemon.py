@@ -16,9 +16,10 @@ from typing import Any, Dict
 from evdev import AbsInfo, UInput, ecodes
 
 from device import find_device
-from mapping import digital_trigger, scale_hat, scale_stick
+from mapping import digital_trigger, normalize_profile, scale_hat, scale_stick
 
 RUNNING = True
+VERSION = "2.0.0"
 
 OUTPUT_CAPABILITIES = {
     ecodes.EV_KEY: [
@@ -46,6 +47,22 @@ OUTPUT_CAPABILITIES = {
     ],
 }
 
+REQUIRED_AXIS_TARGETS = {
+    "ABS_X",
+    "ABS_Y",
+    "ABS_RX",
+    "ABS_RY",
+    "ABS_HAT0X",
+    "ABS_HAT0Y",
+}
+
+REQUIRED_FACE_TARGETS = {
+    "BTN_SOUTH",
+    "BTN_EAST",
+    "BTN_WEST",
+    "BTN_NORTH",
+}
+
 
 def parse_int(value: str) -> int:
     return int(value, 0)
@@ -65,11 +82,18 @@ def handle_signal(_signum: int, _frame: object) -> None:
 
 def load_profile(path: Path) -> Dict[str, Any]:
     with path.open("r", encoding="utf-8") as handle:
-        profile = json.load(handle)
-    if not isinstance(profile.get("axis_bindings"), dict):
-        raise ValueError("profile axis_bindings must be an object")
-    if not isinstance(profile.get("button_bindings"), dict):
-        raise ValueError("profile button_bindings must be an object")
+        profile = normalize_profile(json.load(handle))
+
+    axis_targets = {binding["target"] for binding in profile["axis_bindings"].values()}
+    missing_axes = REQUIRED_AXIS_TARGETS - axis_targets
+    if missing_axes:
+        raise ValueError(f"profile is not calibrated; missing axis targets: {sorted(missing_axes)}")
+
+    button_targets = set(profile["button_bindings"].values())
+    missing_faces = REQUIRED_FACE_TARGETS - button_targets
+    if missing_faces:
+        raise ValueError(f"profile is not calibrated; missing face targets: {sorted(missing_faces)}")
+
     return profile
 
 
@@ -83,8 +107,26 @@ def source_axis_info(device: Any, code: int) -> tuple[int, int, int]:
     return info.min, info.max, center
 
 
+def initialize_virtual_device(virtual: UInput) -> None:
+    for code in (
+        ecodes.ABS_X,
+        ecodes.ABS_Y,
+        ecodes.ABS_RX,
+        ecodes.ABS_RY,
+        ecodes.ABS_Z,
+        ecodes.ABS_RZ,
+        ecodes.ABS_HAT0X,
+        ecodes.ABS_HAT0Y,
+    ):
+        virtual.write(ecodes.EV_ABS, code, 0)
+    virtual.syn()
+
+
 def run_connected(device: Any, profile: Dict[str, Any]) -> None:
-    supported_abs = set(device.capabilities(absinfo=False).get(ecodes.EV_ABS, []))
+    capabilities = device.capabilities(absinfo=False)
+    supported_abs = set(capabilities.get(ecodes.EV_ABS, []))
+    supported_keys = set(capabilities.get(ecodes.EV_KEY, []))
+
     axis_bindings = {
         name_to_code(source): {
             "target": name_to_code(binding["target"]),
@@ -96,6 +138,7 @@ def run_connected(device: Any, profile: Dict[str, Any]) -> None:
     button_bindings = {
         name_to_code(source): name_to_code(target)
         for source, target in profile["button_bindings"].items()
+        if name_to_code(source) in supported_keys
     }
     axis_info = {code: source_axis_info(device, code) for code in axis_bindings}
 
@@ -104,14 +147,17 @@ def run_connected(device: Any, profile: Dict[str, Any]) -> None:
         name="Xbox 360 Controller (DragonRise Fixed)",
         vendor=0x045E,
         product=0x028E,
-        version=0x0114,
+        version=0x0200,
         bustype=ecodes.BUS_USB,
+        phys="dragonrise-gamepad-fix/input0",
     )
 
     try:
         device.grab()
+        initialize_virtual_device(virtual)
         print(f"Connected: {device.name} ({device.path})", flush=True)
         print(f"Virtual device: {virtual.device.path}", flush=True)
+        print(f"Selected profile: {profile.get('selected_profile', 'unknown')}", flush=True)
 
         while RUNNING:
             ready, _, _ = select.select([device.fd], [], [], 0.5)
@@ -169,7 +215,7 @@ def main() -> int:
     signal.signal(signal.SIGTERM, handle_signal)
 
     profile = load_profile(Path(args.profile))
-    print("DragonRise gamepad fix service started.", flush=True)
+    print(f"DragonRise gamepad fix v{VERSION} service started.", flush=True)
 
     while RUNNING:
         print("Waiting for DragonRise 0079:0006 controller...", flush=True)

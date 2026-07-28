@@ -1,5 +1,5 @@
 [Unit]
-Description=DragonRise 0079:0006 gamepad mapping fix
+Description=DragonRise 0079:0006 gamepad mapping fix v2
 After=systemd-udevd.service
 
 [Service]
