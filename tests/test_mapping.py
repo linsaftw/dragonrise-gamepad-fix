@@ -150,8 +150,8 @@ class MicrontekPresetTest(unittest.TestCase):
         expected = {
             "BTN_THUMB2": "BTN_SOUTH",
             "BTN_THUMB": "BTN_EAST",
-            "BTN_TOP": "BTN_WEST",
-            "BTN_TRIGGER": "BTN_NORTH",
+            "BTN_TOP": "BTN_NORTH",
+            "BTN_TRIGGER": "BTN_WEST",
         }
         self.assertEqual(expected, actual)
 

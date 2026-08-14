@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- Swap only the Square and Triangle virtual outputs for the verified Microntek profile and interactive calibration: Square now emits Xbox X (`BTN_NORTH`), while Triangle emits Xbox Y (`BTN_WEST`).
+
 ## 2.0.0
 
 - Fix D-pad events disappearing when the physical hat uses the discrete Linux range `-1, 0, 1`.

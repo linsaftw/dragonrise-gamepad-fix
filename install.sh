@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="2.0.0"
+VERSION="2.0.1"
 
 if [[ ${EUID} -ne 0 ]]; then
     echo "Run this installer as root: sudo ./install.sh" >&2

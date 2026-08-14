@@ -19,7 +19,7 @@ from device import find_device
 from mapping import digital_trigger, normalize_profile, scale_hat, scale_stick
 
 RUNNING = True
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 
 OUTPUT_CAPABILITIES = {
     ecodes.EV_KEY: [

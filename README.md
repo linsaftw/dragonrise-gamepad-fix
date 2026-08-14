@@ -1,4 +1,4 @@
-# DragonRise Gamepad Fix v2 for Linux
+# DragonRise Gamepad Fix v2.0.1 for Linux
 
 Permanent libre remapping for generic PS2-style USB controllers that reuse USB identity `0079:0006`, especially the device reported by Linux as:
 
@@ -17,6 +17,10 @@ Repository target: `github.com/linsaftw/dragonrise-gamepad-fix`
 - PS2-style dual-analog controller with MODE/ANALOG LED enabled
 
 No username, serial number, machine name, home path, or unrelated hardware data is collected or documented.
+
+## v2.0.1 mapping correction
+
+This release changes only the two affected face-button outputs: Square now emits Xbox X (`BTN_NORTH`) and Triangle now emits Xbox Y (`BTN_WEST`). Linux aliases `BTN_X` to `BTN_NORTH` and `BTN_Y` to `BTN_WEST`, so these symbolic direction names are intentionally different from the PS2 button positions.
 
 ## V2 fixes
 
@@ -39,8 +43,8 @@ V2 contains an exact auto-selected profile for the captured Microntek capability
 | Right stick up/down | `ABS_RZ` | `ABS_RY` |
 | Cross / bottom | `BTN_THUMB2` | A / south |
 | Circle / right | `BTN_THUMB` | B / east |
-| Square / left | `BTN_TOP` | X / west |
-| Triangle / top | `BTN_TRIGGER` | Y / north |
+| Square / left | `BTN_TOP` | X (`BTN_NORTH`) |
+| Triangle / top | `BTN_TRIGGER` | Y (`BTN_WEST`) |
 
 The remaining buttons retain their existing correct layout.
 
@@ -101,7 +105,7 @@ Expected result:
 
 - Both analog sticks work on the correct axes.
 - All four D-pad directions work.
-- Cross/Circle/Square/Triangle map to A/B/X/Y by physical position.
+- Cross/Circle/Square/Triangle map to A/B/X/Y with Square = Xbox X and Triangle = Xbox Y.
 - Inputs do not appear twice.
 
 ## Architecture

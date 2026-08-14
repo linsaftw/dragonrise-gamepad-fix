@@ -185,8 +185,8 @@ def build_microntek_0079_0006_profile(base_profile: Dict[str, Any]) -> Dict[str,
 
     profile = update_button_binding(profile, "BTN_THUMB2", "BTN_SOUTH")
     profile = update_button_binding(profile, "BTN_THUMB", "BTN_EAST")
-    profile = update_button_binding(profile, "BTN_TOP", "BTN_WEST")
-    profile = update_button_binding(profile, "BTN_TRIGGER", "BTN_NORTH")
+    profile = update_button_binding(profile, "BTN_TOP", "BTN_NORTH")
+    profile = update_button_binding(profile, "BTN_TRIGGER", "BTN_WEST")
 
     profile["selected_profile"] = "microntek-usb-joystick-0079-0006-v2"
     return normalize_profile(profile)
