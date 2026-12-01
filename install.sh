@@ -20,22 +20,47 @@ case "${1:-}" in
         ;;
 esac
 
-missing_packages=()
-for package in python3-evdev evtest; do
-    if ! dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null | grep -qx installed; then
-        missing_packages+=("$package")
+# Read os-release in a subshell so the distro's VERSION does not replace ours.
+os_id="$(
+    if [[ -r /etc/os-release ]]; then
+        . /etc/os-release
+    elif [[ -r /usr/lib/os-release ]]; then
+        . /usr/lib/os-release
     fi
-done
+    printf '%s' "${ID:-}"
+)"
 
-if ((${#missing_packages[@]} > 0)); then
-    export DEBIAN_FRONTEND=noninteractive
-    apt-get update
-    if ! apt-cache show python3-evdev >/dev/null 2>&1; then
-        apt-get install -y software-properties-common
-        add-apt-repository -y universe
-        apt-get update
+missing_packages=()
+if [[ "$os_id" == arch ]]; then
+    for package in python-evdev evtest; do
+        if ! pacman -Q "$package" >/dev/null 2>&1; then
+            missing_packages+=("$package")
+        fi
+    done
+
+    if ((${#missing_packages[@]} > 0)); then
+        pacman -S --needed --noconfirm "${missing_packages[@]}"
     fi
-    apt-get install -y "${missing_packages[@]}"
+elif command -v dpkg-query >/dev/null && command -v apt-get >/dev/null; then
+    for package in python3-evdev evtest; do
+        if ! dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null | grep -qx installed; then
+            missing_packages+=("$package")
+        fi
+    done
+
+    if ((${#missing_packages[@]} > 0)); then
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get update
+        if ! apt-cache show python3-evdev >/dev/null 2>&1; then
+            apt-get install -y software-properties-common
+            add-apt-repository -y universe
+            apt-get update
+        fi
+        apt-get install -y "${missing_packages[@]}"
+    fi
+else
+    echo "Dependency installation requires Arch Linux (pacman) or an APT-based distribution." >&2
+    exit 1
 fi
 
 modprobe uinput

@@ -52,6 +52,10 @@ The remaining buttons retain their existing correct layout.
 
 Keep the MODE/ANALOG LED on. Close Steam, games, browser controller testers, AntiMicroX, Input Remapper, and any old `xboxdrv` process.
 
+On Arch Linux, use an up-to-date system. The installer uses `pacman` to install `python-evdev` and `evtest` if needed.
+
+Extract the release archive (skip `unzip` if you cloned the repository):
+
 ```bash
 unzip dragonrise-gamepad-fix-v2.zip
 cd dragonrise-gamepad-fix
